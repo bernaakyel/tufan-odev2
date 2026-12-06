@@ -1,4 +1,45 @@
 #include <stdio.h>
+static void surus_menusu(void)
+{
+    int secim;
+    int karakter;
+
+    while ((karakter = getchar()) != '\n' && karakter != EOF) {
+    }
+    while(1){
+        puts("\n--- SURUS MENUSU ---");
+        puts("1. Gaza bas");
+        puts("2. Frene bas");
+        puts("3. Rejeneratif frenleme");
+        puts("4. Telemetri ve istatistikler");
+        puts("5. Sistemi kapat");
+        printf("Seciminiz: ");
+
+        secim=getchar();
+        if (secim==EOF){
+            return;
+        }
+        if (secim !='\n'){
+            while ((karakter = getchar()) != '\n' && karakter != EOF) {
+
+            }
+        }
+        switch(secim){
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+                puts("Bu seceneği sonraki adimda ekleyecegiz.");
+                break;
+            case '5':
+                puts("Sistem kapatiliyor.");
+                return;
+                default:
+                puts("Lutfen 1 ile 5 arasinda secim yapiniz.");
+                break;
+        }
+    }
+}
 
 int main(void)
 {
@@ -47,5 +88,6 @@ int main(void)
         puts("BILGI: Guvenlik icin frene basarak tekrar deneyin.");
     } else {
         puts("BASARILI: SISTEM HAZIR. MOTOR BASLATILIYOR...");
+        surus_menusu(); 
     return 0; }
     }
