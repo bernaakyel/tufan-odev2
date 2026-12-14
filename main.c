@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "telemetry.h"
 static void surus_menusu(void)
 {
     int secim;
@@ -28,8 +29,10 @@ static void surus_menusu(void)
             case '1':
             case '2':
             case '3':
-            case '4':
                 puts("Bu seceneği sonraki adimda ekleyecegiz.");
+                break;
+                case '4':
+                telemetri_ve_istatistik_yazdir();
                 break;
             case '5':
                 puts("Sistem kapatiliyor.");
@@ -88,6 +91,7 @@ int main(void)
         puts("BILGI: Guvenlik icin frene basarak tekrar deneyin.");
     } else {
         puts("BASARILI: SISTEM HAZIR. MOTOR BASLATILIYOR...");
+        sistemi_kur(batarya_sicakligi, sarj_yuzdesi);
         surus_menusu(); 
     return 0; }
     }
