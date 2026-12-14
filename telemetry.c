@@ -117,14 +117,20 @@ void rejen_fren(void){
     }
     puts("Rejeneratif fren uygulandi. Guncel durumu gormek icin 4'u sec.");
 }
+static void istatistikleri_yazdir(void);
 void telemetri_ve_istatistik_yazdir(void)
 {
     puts("\n--- ANLIK TELEMETRI ---");
     printf("Hiz: %.1f km/s\n", hiz);
     printf("Batarya: %d%%\n", batarya_yuzdesi);
     printf("Motor sicakligi: %.1f derece\n", motor_sicakligi);
-    printf("Batarya sicakligi: %.1f derece\n", batarya_sicakligi);
-    float toplam=0.0f;
+        printf("Batarya sicakligi: %.1f derece\n", batarya_sicakligi);
+    istatistikleri_yazdir();
+}
+
+static void istatistikleri_yazdir(void)
+{
+    float toplam = 0.0f;
     float ortalama=0.0f;
 
     for(int i=0; i<hizlanma_kayit_sayisi; i++){
@@ -162,4 +168,10 @@ void telemetri_ve_istatistik_yazdir(void)
     printf("Normal fren ortalamasi: %.2f km/s\n", fren_ortalamasi);
     printf("Rejeneratif fren sayisi: %d\n", toplam_rejen_fren);
     printf("Rejeneratif fren ortalamasi: %.2f km/s\n", rejen_ortalamasi);
+}
+void sistemi_kapat(void)
+{
+    puts("\nSistem kapatiliyor. Son surus istatistikleri:");
+    istatistikleri_yazdir();
+    puts("Motor guvenli bir sekilde kapatildi.");
 }

@@ -40,8 +40,8 @@ static void surus_menusu(void)
                 case '4':
                 telemetri_ve_istatistik_yazdir();
                 break;
-            case '5':
-                puts("Sistem kapatiliyor.");
+                case '5':
+                sistemi_kapat();
                 return;
                 default:
                 puts("Lutfen 1 ile 5 arasinda secim yapiniz.");
