@@ -9,6 +9,13 @@ static float batarya_sicakligi;
 static float hizlanma_kayitlari[MAX_KAYIT];
 static int hizlanma_kayit_sayisi;
 static int toplam_gaza_basma;
+static float yavaslama_kayitlari[MAX_KAYIT];
+static int yavaslama_kayit_sayisi;
+static int toplam_frene_basma;
+
+static float rejen_kayitlari[MAX_KAYIT];
+static int rejen_kayit_sayisi;
+static int toplam_rejen_fren;
 
 void sistemi_kur(float baslangic_sicaklik, int baslangic_sarj)
 {
@@ -18,6 +25,10 @@ void sistemi_kur(float baslangic_sicaklik, int baslangic_sarj)
     batarya_sicakligi = baslangic_sicaklik;
     hizlanma_kayit_sayisi = 0;
     toplam_gaza_basma = 0;
+    yavaslama_kayit_sayisi = 0;
+    toplam_frene_basma = 0;
+    rejen_kayit_sayisi = 0;
+    toplam_rejen_fren = 0;
 }
 void gaza_bas(void){
     if(batarya_yuzdesi<2){
@@ -51,6 +62,12 @@ void frene_bas(void){
         return;
     }
     float azalis = (rand() % 101 + 50) / 10.0f;
+        toplam_frene_basma++;
+
+    if (yavaslama_kayit_sayisi < MAX_KAYIT) {
+        yavaslama_kayitlari[yavaslama_kayit_sayisi] = azalis;
+        yavaslama_kayit_sayisi++;
+    }
     hiz -= azalis;
 
     if (hiz < 0.0f) {
@@ -76,6 +93,12 @@ void rejen_fren(void){
         return;
     }
     float azalis=(rand()%81+20)/10.0f;
+        toplam_rejen_fren++;
+
+    if (rejen_kayit_sayisi < MAX_KAYIT) {
+        rejen_kayitlari[rejen_kayit_sayisi] = azalis;
+        rejen_kayit_sayisi++;
+    }
     hiz-=azalis;
     if(hiz<0.0f){
         hiz=0.0f;
@@ -113,4 +136,30 @@ void telemetri_ve_istatistik_yazdir(void)
     puts("\n--- SURUS ISTATISTIKLERI ---");
     printf("Gaza basma sayisi: %d\n", toplam_gaza_basma);
     printf("Ortalama hiz artisi: %.2f km/s\n", ortalama);
+        float fren_toplami = 0.0f;
+    float fren_ortalamasi = 0.0f;
+
+    for (int i = 0; i < yavaslama_kayit_sayisi; i++) {
+        fren_toplami += yavaslama_kayitlari[i];
+    }
+
+    if (yavaslama_kayit_sayisi > 0) {
+        fren_ortalamasi = fren_toplami / yavaslama_kayit_sayisi;
+    }
+
+    float rejen_toplami = 0.0f;
+    float rejen_ortalamasi = 0.0f;
+
+    for (int i = 0; i < rejen_kayit_sayisi; i++) {
+        rejen_toplami += rejen_kayitlari[i];
+    }
+
+    if (rejen_kayit_sayisi > 0) {
+        rejen_ortalamasi = rejen_toplami / rejen_kayit_sayisi;
+    }
+
+    printf("Normal fren sayisi: %d\n", toplam_frene_basma);
+    printf("Normal fren ortalamasi: %.2f km/s\n", fren_ortalamasi);
+    printf("Rejeneratif fren sayisi: %d\n", toplam_rejen_fren);
+    printf("Rejeneratif fren ortalamasi: %.2f km/s\n", rejen_ortalamasi);
 }
