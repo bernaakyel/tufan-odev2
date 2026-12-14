@@ -3,5 +3,6 @@
 
 void sistemi_kur(float baslangic_sicaklik, int baslangic_sarj);
 void telemetri_ve_istatistik_yazdir(void);
+void gaza_bas(void);
 
 #endif

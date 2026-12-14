@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include "telemetry.h"
 static void surus_menusu(void)
 {
@@ -27,6 +29,8 @@ static void surus_menusu(void)
         }
         switch(secim){
             case '1':
+            gaza_bas();
+            break;
             case '2':
             case '3':
                 puts("Bu seceneği sonraki adimda ekleyecegiz.");
@@ -46,6 +50,7 @@ static void surus_menusu(void)
 
 int main(void)
 {
+    srand((unsigned int)time(NULL));
     float batarya_sicakligi;
 
     printf("Batarya sicakligi kac derece? ");

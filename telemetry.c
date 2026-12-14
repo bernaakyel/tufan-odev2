@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "telemetry.h"
 
 static float hiz;
@@ -13,7 +14,27 @@ void sistemi_kur(float baslangic_sicaklik, int baslangic_sarj)
     motor_sicakligi = baslangic_sicaklik;
     batarya_sicakligi = baslangic_sicaklik;
 }
+void gaza_bas(void){
+    if(batarya_yuzdesi<2){
+        batarya_yuzdesi=0;
+        puts("UYARI: Batarya tukendi.");
+        return;
+    }
+    float artis=(rand()%81+20)/10.0f;
+    hiz+=artis;
+    if(hiz>70.0f){
+        hiz=70.0f;
+    }
+    batarya_yuzdesi-=2;
+    motor_sicakligi+=5.0f;
+    batarya_sicakligi+=2.0f;
 
+    if(motor_sicakligi>90.0f||batarya_sicakligi>70.0f){
+        puts("KRITIK HATA: Arisi isinma!");
+        exit(EXIT_FAILURE);
+    }
+    puts("Gaza basildi. Guncel durumu gormek icin 4'u sec.");
+}
 void telemetri_ve_istatistik_yazdir(void)
 {
     puts("\n--- ANLIK TELEMETRI ---");
