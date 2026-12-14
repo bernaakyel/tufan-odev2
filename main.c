@@ -22,9 +22,11 @@ static void surus_menusu(void)
         if (secim==EOF){
             return;
         }
-        if (secim !='\n'){
+                if (secim != '\n') {
             while ((karakter = getchar()) != '\n' && karakter != EOF) {
-
+                if (karakter != ' ' && karakter != '\t') {
+                    secim = '?';
+                }
             }
         }
         switch(secim){
