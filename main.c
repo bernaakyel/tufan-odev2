@@ -32,6 +32,8 @@ static void surus_menusu(void)
             gaza_bas();
             break;
             case '2':
+            frene_bas();
+            break;
             case '3':
                 puts("Bu seceneği sonraki adimda ekleyecegiz.");
                 break;

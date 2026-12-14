@@ -35,6 +35,32 @@ void gaza_bas(void){
     }
     puts("Gaza basildi. Guncel durumu gormek icin 4'u sec.");
 }
+void frene_bas(void){
+    if(hiz<=0.0f){
+        puts("UYARI: Arac zaten duruyor.");
+        return;
+    }
+    float azalis = (rand() % 101 + 50) / 10.0f;
+    hiz -= azalis;
+
+    if (hiz < 0.0f) {
+        hiz = 0.0f;
+    }
+
+    motor_sicakligi -= 3.0f;
+    batarya_sicakligi -= 1.0f;
+
+    if (motor_sicakligi < 20.0f) {
+        motor_sicakligi = 20.0f;
+    }
+
+    if (batarya_sicakligi < 20.0f) {
+        batarya_sicakligi = 20.0f;
+    }
+
+    puts("Frene basildi. Guncel durumu gormek icin 4'u sec.");
+}
+
 void telemetri_ve_istatistik_yazdir(void)
 {
     puts("\n--- ANLIK TELEMETRI ---");
