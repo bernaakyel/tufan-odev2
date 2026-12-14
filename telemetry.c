@@ -6,6 +6,9 @@ static float hiz;
 static int batarya_yuzdesi;
 static float motor_sicakligi;
 static float batarya_sicakligi;
+static float hizlanma_kayitlari[MAX_KAYIT];
+static int hizlanma_kayit_sayisi;
+static int toplam_gaza_basma;
 
 void sistemi_kur(float baslangic_sicaklik, int baslangic_sarj)
 {
@@ -13,6 +16,8 @@ void sistemi_kur(float baslangic_sicaklik, int baslangic_sarj)
     batarya_yuzdesi = baslangic_sarj;
     motor_sicakligi = baslangic_sicaklik;
     batarya_sicakligi = baslangic_sicaklik;
+    hizlanma_kayit_sayisi = 0;
+    toplam_gaza_basma = 0;
 }
 void gaza_bas(void){
     if(batarya_yuzdesi<2){
@@ -21,6 +26,11 @@ void gaza_bas(void){
         return;
     }
     float artis=(rand()%81+20)/10.0f;
+    toplam_gaza_basma++;
+    if(hizlanma_kayit_sayisi<MAX_KAYIT){
+        hizlanma_kayitlari[hizlanma_kayit_sayisi]=artis;
+        hizlanma_kayit_sayisi++;
+    }
     hiz+=artis;
     if(hiz>70.0f){
         hiz=70.0f;
@@ -91,4 +101,16 @@ void telemetri_ve_istatistik_yazdir(void)
     printf("Batarya: %d%%\n", batarya_yuzdesi);
     printf("Motor sicakligi: %.1f derece\n", motor_sicakligi);
     printf("Batarya sicakligi: %.1f derece\n", batarya_sicakligi);
+    float toplam=0.0f;
+    float ortalama=0.0f;
+
+    for(int i=0; i<hizlanma_kayit_sayisi; i++){
+        toplam+=hizlanma_kayitlari[i];
+    }
+    if(hizlanma_kayit_sayisi>0){
+        ortalama=toplam/hizlanma_kayit_sayisi;
+    }
+    puts("\n--- SURUS ISTATISTIKLERI ---");
+    printf("Gaza basma sayisi: %d\n", toplam_gaza_basma);
+    printf("Ortalama hiz artisi: %.2f km/s\n", ortalama);
 }
