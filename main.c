@@ -35,8 +35,8 @@ static void surus_menusu(void)
             frene_bas();
             break;
             case '3':
-                puts("Bu seceneği sonraki adimda ekleyecegiz.");
-                break;
+            rejen_fren();
+            break;
                 case '4':
                 telemetri_ve_istatistik_yazdir();
                 break;

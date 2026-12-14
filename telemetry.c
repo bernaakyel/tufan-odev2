@@ -60,7 +60,30 @@ void frene_bas(void){
 
     puts("Frene basildi. Guncel durumu gormek icin 4'u sec.");
 }
-
+void rejen_fren(void){
+    if(hiz<=0.0f){
+        puts("UYARI: Arac zaten duruyor.");
+        return;
+    }
+    float azalis=(rand()%81+20)/10.0f;
+    hiz-=azalis;
+    if(hiz<0.0f){
+        hiz=0.0f;
+    }
+    if(batarya_yuzdesi<100){
+        batarya_yuzdesi+=1;
+    }
+    motor_sicakligi-=2.0f;
+    batarya_sicakligi+=1.0f;
+    if(motor_sicakligi<20.0f){
+        motor_sicakligi=20.0f;
+    }
+    if(motor_sicakligi>90.0f||batarya_sicakligi>70.0f){
+        puts("KRITIK HATA: Asiri isinma!");
+        exit(EXIT_FAILURE);
+    }
+    puts("Rejeneratif fren uygulandi. Guncel durumu gormek icin 4'u sec.");
+}
 void telemetri_ve_istatistik_yazdir(void)
 {
     puts("\n--- ANLIK TELEMETRI ---");
